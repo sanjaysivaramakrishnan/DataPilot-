@@ -1,0 +1,7 @@
+invoice_id,vendor,invoice_date,amount
+INV-01,Acme Corp,2026-01-15,"$1,250.50"
+INV-02,Beta LLC,18-02-2026,$800.00
+INV-03,Gamma Inc,2026/02/20,N/A
+INV-04,Acme Corp,2026-03-01,"$2,100.00"
+INV-05,Delta Co,15-03-2026,$450.25
+INV-06,Beta LLC,2026/04/10,"$1,000.00"

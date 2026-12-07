@@ -1,0 +1,1 @@
+Trim whitespace and normalize status to lowercase, fill missing discount with 0.0, drop the notes column, and save to output/clean_orders.csv.

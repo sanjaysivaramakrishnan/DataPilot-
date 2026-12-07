@@ -1,0 +1,30 @@
+{
+  "company": "SynthCorp",
+  "departments": [
+    {
+      "name": "Engineering",
+      "employees": [
+        {
+          "emp_id": 2,
+          "name": "Nia",
+          "role": "Backend"
+        },
+        {
+          "emp_id": 1,
+          "name": "Sam",
+          "role": "Platform"
+        }
+      ]
+    },
+    {
+      "name": "Analytics",
+      "employees": [
+        {
+          "emp_id": 3,
+          "name": "Eli",
+          "role": "Analyst"
+        }
+      ]
+    }
+  ]
+}

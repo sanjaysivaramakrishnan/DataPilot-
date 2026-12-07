@@ -1,0 +1,6 @@
+{
+  "task_id": "task_18",
+  "category": "aggregation",
+  "task_type": "standard",
+  "expected_output": "dept_monthly.csv"
+}

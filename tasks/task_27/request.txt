@@ -1,0 +1,1 @@
+Flatten company.json (departments containing employees) into one row per employee with columns department, emp_id, name, role, sort by emp_id ascending, and save to output/employees_flat.xlsx.

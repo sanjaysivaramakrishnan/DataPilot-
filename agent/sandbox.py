@@ -45,6 +45,7 @@ ALLOWED_IMPORTS = frozenset({
     "string",
     "pathlib",
     "typing",
+    "html.parser",
 })
 
 FORBIDDEN_CALLS = frozenset({
@@ -71,13 +72,15 @@ FORBIDDEN_NAMES = frozenset({
 FORBIDDEN_PATH_METHODS = frozenset({
     "unlink",
     "rmdir",
-    "rename",
-    "replace",
     "chmod",
     "symlink_to",
     "hardlink_to",
     "touch",
 })
+
+# Path.rename / Path.replace collide in name with pandas DataFrame.rename and str.replace,
+# so we handle them contextually in _AstSafetyVisitor.
+AMBIGUOUS_MUTATION_METHODS = frozenset({"rename", "replace"})
 
 WRITE_PATH_METHODS = frozenset({"write_text", "write_bytes"})
 DATAFRAME_WRITE_METHODS = frozenset({"to_csv", "to_excel", "to_json", "save"})
@@ -170,15 +173,30 @@ def _is_write_mode(mode_node: ast.AST | None) -> tuple[bool, str | None]:
 class _AstSafetyVisitor(ast.NodeVisitor):
     def __init__(self) -> None:
         self.reasons: list[str] = []
+        self.path_vars: set[str] = set()
 
     def _reject(self, reason: str) -> None:
         if reason not in self.reasons:
             self.reasons.append(reason)
 
+    def _is_path_expr(self, node: ast.AST) -> bool:
+        if isinstance(node, ast.Name) and (node.id == "Path" or node.id in self.path_vars):
+            return True
+        if _extract_path_parts(node) is not None and not isinstance(node, ast.Constant):
+            return True
+        return False
+
+    def visit_Assign(self, node: ast.Assign) -> None:
+        if self._is_path_expr(node.value):
+            for target in node.targets:
+                if isinstance(target, ast.Name):
+                    self.path_vars.add(target.id)
+        self.generic_visit(node)
+
     def visit_Import(self, node: ast.Import) -> None:
         for alias in node.names:
             top_level = alias.name.split(".")[0]
-            if top_level not in ALLOWED_IMPORTS:
+            if alias.name not in ALLOWED_IMPORTS and top_level not in ALLOWED_IMPORTS:
                 self._reject(f"Disallowed import: '{alias.name}'")
         self.generic_visit(node)
 
@@ -187,7 +205,7 @@ class _AstSafetyVisitor(ast.NodeVisitor):
             self._reject("Relative imports are disallowed")
         else:
             top_level = node.module.split(".")[0]
-            if top_level not in ALLOWED_IMPORTS:
+            if node.module not in ALLOWED_IMPORTS and top_level not in ALLOWED_IMPORTS:
                 self._reject(f"Disallowed import: '{node.module}'")
         self.generic_visit(node)
 
@@ -198,7 +216,14 @@ class _AstSafetyVisitor(ast.NodeVisitor):
 
     def visit_Attribute(self, node: ast.Attribute) -> None:
         if node.attr.startswith("__") and node.attr.endswith("__"):
-            self._reject(f"Dunder attribute access is disallowed: '{node.attr}'")
+            is_super_init = (
+                node.attr == "__init__"
+                and isinstance(node.value, ast.Call)
+                and isinstance(node.value.func, ast.Name)
+                and node.value.func.id == "super"
+            )
+            if not is_super_init:
+                self._reject(f"Dunder attribute access is disallowed: '{node.attr}'")
         if isinstance(node.value, ast.Name) and node.value.id in ("os", "shutil"):
             self._reject(f"Disallowed module attribute: '{node.value.id}.{node.attr}'")
         self.generic_visit(node)
@@ -236,6 +261,15 @@ class _AstSafetyVisitor(ast.NodeVisitor):
             attr = func.attr
             if attr in FORBIDDEN_PATH_METHODS:
                 self._reject(f"Disallowed filesystem mutation method: '.{attr}()'")
+            elif attr in AMBIGUOUS_MUTATION_METHODS:
+                is_single_arg_call = (
+                    len(node.args) == 1
+                    and not node.keywords
+                    and not isinstance(node.args[0], ast.Dict)
+                )
+                is_str_accessor = isinstance(func.value, ast.Attribute) and func.value.attr == "str"
+                if self._is_path_expr(func.value) or (is_single_arg_call and not is_str_accessor):
+                    self._reject(f"Disallowed filesystem mutation method: '.{attr}()'")
             elif attr in WRITE_PATH_METHODS:
                 if not _is_safe_output_path(func.value):
                     self._reject(f"Path.{attr}() is only allowed inside output/")

@@ -1,0 +1,1 @@
+Left join employees.csv with departments.csv on dept_id, replace missing dept_name with 'Unassigned', keep emp_id, name, dept_name, sort by emp_id ascending, and save to output/emp_with_dept.csv.

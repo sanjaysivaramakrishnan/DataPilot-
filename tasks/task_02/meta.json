@@ -1,0 +1,6 @@
+{
+  "task_id": "task_02",
+  "category": "aggregation",
+  "task_type": "standard",
+  "expected_output": "region_revenue.csv"
+}

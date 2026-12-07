@@ -1,0 +1,1 @@
+Group transactions.csv by category and compute tx_count, total_amount (sum rounded to 2 decimals), and avg_amount (mean rounded to 2 decimals). Sort by total_amount descending and save to output/category_summary.csv.

@@ -1,0 +1,6 @@
+cust_id,name,email,plan
+1, Alice ,Alice@Example.COM,pro
+2,Bob,not-an-email,free
+3,Alice Dup,alice@example.com,basic
+4, Carol,carol@sample.org ,pro
+5,Dan,,free

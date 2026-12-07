@@ -1,0 +1,5 @@
+order_id,customer_id,amount
+10,C1,120.0
+11,C2,75.0
+12,C99,50.0
+13,C1,40.0

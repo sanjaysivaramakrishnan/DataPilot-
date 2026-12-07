@@ -1,0 +1,1 @@
+Group support_logs.csv by agent_id and compute ticket_count (total rows), resolved_count (count where resolved is True), and resolution_rate_pct (round(resolved_count / ticket_count * 100, 1)). Sort by resolution_rate_pct descending then agent_id ascending and save to output/agent_kpis.csv.

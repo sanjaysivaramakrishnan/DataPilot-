@@ -1,0 +1,1 @@
+Parse event_ts ISO timestamps, add event_date (YYYY-MM-DD string) and event_hour (integer 0-23), strip 'ms' from duration_ms and convert to integer, and save to output/events_parsed.csv.

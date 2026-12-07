@@ -1,0 +1,6 @@
+{
+  "task_id": "task_25",
+  "category": "multi_file_merge",
+  "task_type": "standard",
+  "expected_output": "account_totals.csv"
+}

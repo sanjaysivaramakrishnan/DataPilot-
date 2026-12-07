@@ -1,0 +1,9 @@
+order_id,region,product,amount
+101, North ,Widget,120.50
+102,South,Gadget,85.00
+102,South,Gadget,85.00
+103, East ,Gizmo,
+104,West,Widget,210.00
+105, North,Gadget,95.25
+106,East ,Widget,
+107, West ,Gizmo,150.00

@@ -1,0 +1,1 @@
+Filter tickets.csv to rows where priority is 'High' and status is not 'Closed', sort by created_date ascending then ticket_id ascending, and save to output/open_high_tickets.csv.

@@ -1,0 +1,9 @@
+order_id,region,product,status,quantity,unit_price
+1,North,Widget,completed,2,50.0
+2,North,Gadget,cancelled,5,30.0
+3,South,Widget,completed,3,50.0
+4,East,Gizmo,completed,1,120.0
+5,North,Gizmo,completed,4,25.0
+6,South,Gadget,completed,2,30.0
+7,West,Widget,cancelled,10,50.0
+8,East,Widget,completed,2,50.0

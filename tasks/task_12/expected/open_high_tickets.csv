@@ -1,0 +1,4 @@
+ticket_id,priority,status,created_date,title
+103,High,In Progress,2026-02-01,API 500
+105,High,Open,2026-02-01,Export error
+104,High,Open,2026-02-03,Login timeout

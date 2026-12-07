@@ -1,0 +1,6 @@
+{
+  "task_id": "task_26",
+  "category": "extraction",
+  "task_type": "standard",
+  "expected_output": "extracted_orders.csv"
+}

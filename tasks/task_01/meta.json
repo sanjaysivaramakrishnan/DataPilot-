@@ -1,0 +1,6 @@
+{
+  "task_id": "task_01",
+  "category": "cleaning",
+  "task_type": "standard",
+  "expected_output": "cleaned_sales.csv"
+}

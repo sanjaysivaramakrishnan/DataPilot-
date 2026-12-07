@@ -1,0 +1,1 @@
+Group attendance.csv by department and month, compute avg_hours (mean of hours rounded to 2 decimals) and total_overtime (sum of overtime_hours rounded to 2 decimals), sort by department ascending then month ascending, and save to output/dept_monthly.csv.

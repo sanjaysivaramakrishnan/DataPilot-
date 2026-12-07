@@ -1,0 +1,1 @@
+Compute the total by department and save it.

@@ -1,0 +1,6 @@
+{
+  "task_id": "task_03",
+  "category": "date_type_fixing",
+  "task_type": "standard",
+  "expected_output": "valid_invoices.csv"
+}

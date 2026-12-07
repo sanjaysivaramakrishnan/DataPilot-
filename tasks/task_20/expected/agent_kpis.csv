@@ -1,0 +1,4 @@
+agent_id,ticket_count,resolved_count,resolution_rate_pct
+A2,2,2,100.0
+A1,3,2,66.7
+A3,2,1,50.0

@@ -1,0 +1,1 @@
+From catalog.html (which has multiple tables), extract ONLY the table with id='products', convert price to float, and save to output/product_catalog.csv.

@@ -1,0 +1,4 @@
+item_id,sku,qty,unit_price,line_total
+1,A1,3,12.5,37.5
+2,B2,2,40.0,80.0
+3,A1,1,12.5,12.5

@@ -1,0 +1,5 @@
+user_id,session_seconds,clicks,purchases,country
+1,120,5,1,US
+2,30,2,0,UK
+3,9500,120,0,US
+4,240,12,2,CA

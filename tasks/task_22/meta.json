@@ -1,0 +1,6 @@
+{
+  "task_id": "task_22",
+  "category": "multi_file_merge",
+  "task_type": "standard",
+  "expected_output": "emp_with_dept.csv"
+}

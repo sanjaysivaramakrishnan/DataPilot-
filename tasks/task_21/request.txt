@@ -1,0 +1,1 @@
+Inner join orders.csv and customers.csv on customer_id, keep columns order_id, customer_name, tier, amount, sort by order_id ascending, and save to output/order_customers.csv.

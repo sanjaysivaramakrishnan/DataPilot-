@@ -1,0 +1,1 @@
+Extract the orders list from api_orders.json into a flat table with columns order_id, customer_name, city, total, sort by order_id ascending, and save to output/extracted_orders.csv.

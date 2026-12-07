@@ -1,0 +1,1 @@
+Extract the HTML table from pricing.html, strip '$' and ',' from monthly_price (float) and users (int), and save to output/pricing_clean.xlsx.

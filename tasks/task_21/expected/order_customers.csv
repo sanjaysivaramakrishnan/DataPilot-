@@ -1,0 +1,4 @@
+order_id,customer_name,tier,amount
+10,Acme,gold,120.0
+11,Beta,silver,75.0
+13,Acme,gold,40.0

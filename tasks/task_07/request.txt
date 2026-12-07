@@ -1,0 +1,1 @@
+Load products.json, replace missing or 'unknown' category with 'Uncategorized', drop rows with negative stock, deduplicate by sku keeping the row with the latest updated_at, sort by sku ascending, and save to output/clean_products.csv.

@@ -1,0 +1,1 @@
+Parse amount (stripping $ and commas, coercing invalid values like N/A to missing and dropping those rows), parse invoice_date across mixed date formats to YYYY-MM-DD, keep only invoices with amount >= 1000, sort by invoice_date ascending, and save to output/valid_invoices.csv.

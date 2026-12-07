@@ -21,8 +21,11 @@ class TestAstAllowlist:
     def test_allows_safe_pandas_and_output_write(self) -> None:
         code = (
             "import pandas as pd\n"
+            "from html.parser import HTMLParser\n"
             "from pathlib import Path\n"
             "df = pd.read_csv('input/sales.csv')\n"
+            "df = df.rename(columns={'amount': 'total'})\n"
+            "df['label'] = df['label'].astype(str).str.replace('$', '', regex=False)\n"
             "df.to_csv('output/clean.csv', index=False)\n"
             "with open(Path('output') / 'meta.txt', 'w') as f:\n"
             "    f.write('ok')\n"

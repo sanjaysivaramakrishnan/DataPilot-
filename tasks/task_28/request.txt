@@ -1,0 +1,1 @@
+Extract the HTML table from report.html into a CSV at output/html_metrics.csv with numeric units and revenue columns.

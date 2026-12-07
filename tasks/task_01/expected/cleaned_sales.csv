@@ -1,0 +1,6 @@
+order_id,region,product,amount
+101,North,Widget,120.5
+102,South,Gadget,85.0
+104,West,Widget,210.0
+105,North,Gadget,95.25
+107,West,Gizmo,150.0

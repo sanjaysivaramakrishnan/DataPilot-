@@ -1,0 +1,1 @@
+Read both sheets (Accounts and Invoices) from workbook.xlsx, left join Accounts with Invoices on account_id, compute total_amount per account_name (0.0 for accounts without invoices) rounded to 2 decimals, sort by account_name ascending, and save to output/account_totals.csv.

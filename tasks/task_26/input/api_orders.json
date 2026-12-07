@@ -1,0 +1,32 @@
+{
+  "meta": {
+    "page": 1,
+    "count": 3
+  },
+  "orders": [
+    {
+      "id": 101,
+      "customer": {
+        "name": "Alice",
+        "city": "Austin"
+      },
+      "total": 95.5
+    },
+    {
+      "id": 102,
+      "customer": {
+        "name": "Bob",
+        "city": "Boston"
+      },
+      "total": 140.0
+    },
+    {
+      "id": 103,
+      "customer": {
+        "name": "Cara",
+        "city": "Chicago"
+      },
+      "total": 62.25
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "task_id": "task_12",
+  "category": "filtering_sorting",
+  "task_type": "standard",
+  "expected_output": "open_high_tickets.csv"
+}

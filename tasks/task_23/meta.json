@@ -1,0 +1,6 @@
+{
+  "task_id": "task_23",
+  "category": "multi_file_merge",
+  "task_type": "standard",
+  "expected_output": "q1_partial_sales.csv"
+}

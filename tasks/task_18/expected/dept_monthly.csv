@@ -1,0 +1,5 @@
+department,month,avg_hours,total_overtime
+Eng,2026-01,164.0,13.5
+Eng,2026-02,162.0,2.0
+Sales,2026-01,150.0,0.0
+Sales,2026-02,164.0,4.5

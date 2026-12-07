@@ -1,0 +1,1 @@
+Pivot sales_quarterly.csv so each row is a product with columns product, Q1, Q2, Q3, Q4 (sum of revenue per quarter, filling missing quarters with 0.0) and annual_total (sum across Q1..Q4). Sort by product ascending and save to output/product_quarters.csv.

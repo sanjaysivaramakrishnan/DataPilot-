@@ -1,0 +1,1 @@
+Filter to only completed orders, compute total_revenue (sum of quantity * unit_price) per region rounded to 2 decimals, sort by total_revenue descending, and save columns region and total_revenue to output/region_revenue.csv.

@@ -1,0 +1,1 @@
+Remove exact duplicate rows, drop any rows where amount is missing, trim leading/trailing whitespace from region, and save the result to output/cleaned_sales.csv.

@@ -1,0 +1,5 @@
+order_id,status,discount,amount,notes
+1, Completed ,0.1,100.0,ok
+2,PENDING,,50.0,follow up
+3, completed,0.2,200.0,
+4,Cancelled,,75.0,refunded

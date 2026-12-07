@@ -1,0 +1,8 @@
+ticket_id,agent_id,resolved
+1,A1,True
+2,A1,True
+3,A1,False
+4,A2,True
+5,A2,True
+6,A3,False
+7,A3,True

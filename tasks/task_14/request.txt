@@ -1,0 +1,1 @@
+Filter inventory.csv to items where stock <= reorder_level and discontinued is False, add units_needed = reorder_level * 2 - stock, sort by units_needed descending, and save to output/reorder_list.csv.

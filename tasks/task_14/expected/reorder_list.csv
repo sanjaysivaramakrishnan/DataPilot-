@@ -1,0 +1,4 @@
+item_id,name,stock,reorder_level,discontinued,units_needed
+5,Bracket,1,12,False,23
+1,Bolt,5,10,False,15
+4,Screw,8,8,False,8

@@ -1,0 +1,1 @@
+Filter shipments.csv to delivered_date between 2026-02-01 and 2026-02-28 inclusive and weight_kg > 5.0, sort by delivered_date ascending then shipment_id ascending, and save to output/feb_heavy_shipments.csv.

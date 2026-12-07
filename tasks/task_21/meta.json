@@ -1,0 +1,6 @@
+{
+  "task_id": "task_21",
+  "category": "multi_file_merge",
+  "task_type": "standard",
+  "expected_output": "order_customers.csv"
+}

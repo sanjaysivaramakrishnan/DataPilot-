@@ -1,0 +1,1 @@
+Join items.csv with prices.json on sku, add line_total = round(qty * unit_price, 2), sort by item_id ascending, and save item_id, sku, qty, unit_price, line_total to output/priced_items.csv.

@@ -1,0 +1,1 @@
+Parse start_date and end_date (YYYY-MM-DD), add integer column duration_days (end_date - start_date in days), convert budget strings ending in 'k' (like '15k') to float dollars (15000.0), and save to output/projects_typed.csv.

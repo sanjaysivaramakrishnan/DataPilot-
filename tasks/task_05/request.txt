@@ -1,0 +1,1 @@
+Trim whitespace from name and email, lowercase email, drop rows where email does not contain '@', deduplicate by email keeping the first row, and save to output/clean_customers.csv.

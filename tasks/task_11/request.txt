@@ -1,0 +1,1 @@
+Read sheet Transactions from ledger.xlsx, format tx_date as YYYY-MM-DD strings, add amount_dollars = round(amount_cents / 100.0, 2), drop amount_cents, and save to output/ledger_fixed.xlsx.

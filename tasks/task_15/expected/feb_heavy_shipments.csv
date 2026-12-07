@@ -1,0 +1,4 @@
+shipment_id,delivered_date,weight_kg,carrier
+S4,2026-02-01,5.1,ShipIt
+S2,2026-02-10,6.5,FastCo
+S5,2026-02-28,12.0,FastCo

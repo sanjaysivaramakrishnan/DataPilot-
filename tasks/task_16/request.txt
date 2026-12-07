@@ -1,0 +1,1 @@
+Load metrics.json, filter to rows where latency_ms > 200 or status_code >= 500, sort by latency_ms descending, keep only the top 5 rows, and save to output/slow_or_failed.csv.

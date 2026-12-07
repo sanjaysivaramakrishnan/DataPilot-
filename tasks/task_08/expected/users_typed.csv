@@ -1,0 +1,5 @@
+user_id,signup_date,is_active,signup_year,signup_month
+1,2025-11-05,True,2025,11
+2,2026-01-14,False,2026,1
+3,2026-03-22,True,2026,3
+4,2026-04-01,False,2026,4

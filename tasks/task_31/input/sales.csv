@@ -1,0 +1,4 @@
+order_id,order_date,ship_date,region,gross_amount,net_amount,tax_amount
+1,2026-01-05,2026-01-07,North,100,90,10
+2,2026-02-10,2026-02-12,South,200,180,20
+3,2026-03-15,2026-03-18,North,150,135,15

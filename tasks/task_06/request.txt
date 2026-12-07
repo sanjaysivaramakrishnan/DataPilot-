@@ -1,0 +1,1 @@
+Read sheet Expenses from expenses.xlsx, drop completely blank rows, forward-fill department, strip 'USD ' from cost and convert cost to float, and save to output/clean_expenses.csv.
