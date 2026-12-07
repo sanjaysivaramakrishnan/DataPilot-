@@ -1,0 +1,22 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Runtime outputs and logs
+/output/
+*.log
+
+# Local environment secrets (never commit credentials)
+.env
+.env.*
+
+# OS artifacts
+.DS_Store
+Thumbs.db
