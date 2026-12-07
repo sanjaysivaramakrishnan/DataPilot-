@@ -27,8 +27,9 @@ class LLMConfig:
     provider: str = os.environ.get("DATAPILOT_PROVIDER", "ollama")
     base_url: str | None = os.environ.get("DATAPILOT_BASE_URL")
     temperature: float = float(os.environ.get("DATAPILOT_TEMPERATURE", "0.0"))
-    timeout: int = 120
+    timeout: int = 300
     max_tokens: int = 2048
+    num_ctx: int = 8192
 
     def resolved_base_url(self) -> str:
         if self.base_url:
@@ -119,6 +120,7 @@ class LLMClient:
             "options": {
                 "temperature": temperature,
                 "num_predict": self.config.max_tokens,
+                "num_ctx": self.config.num_ctx,
             },
         }
         try:
