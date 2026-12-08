@@ -167,6 +167,18 @@ def evaluate_task_run(
     }
 
 
+def _load_completed_keys(results_csv: Path) -> set[tuple[str, str, str, int]]:
+    completed: set[tuple[str, str, str, int]] = set()
+    with results_csv.open("r", newline="", encoding="utf-8") as f:
+        reader = csv.DictReader(f)
+        for row in reader:
+            try:
+                completed.add((row["task"], row["model"], row["setup"], int(row["run"])))
+            except (KeyError, ValueError):
+                continue
+    return completed
+
+
 def run_evaluation(
     tasks_root: Path,
     results_csv: Path,
@@ -178,21 +190,30 @@ def run_evaluation(
     only_tasks: list[str] | None = None,
     sandbox_mode: str = "auto",
     offline_smoke: bool = False,
+    resume: bool = False,
 ) -> Path:
     tasks = discover_tasks(tasks_root, only_tasks=only_tasks)
     if not tasks:
         raise ValueError(f"No tasks found under {tasks_root}")
 
     results_csv.parent.mkdir(parents=True, exist_ok=True)
-    with results_csv.open("w", newline="", encoding="utf-8") as f:
+    appending = resume and results_csv.exists() and results_csv.stat().st_size > 0
+    completed = _load_completed_keys(results_csv) if appending else set()
+
+    file_mode = "a" if appending else "w"
+    with results_csv.open(file_mode, newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=CSV_COLUMNS)
-        writer.writeheader()
-        f.flush()
+        if not appending:
+            writer.writeheader()
+            f.flush()
 
         for model in models:
             for setup in setups:
                 for run_idx in range(1, runs + 1):
                     for task_meta in tasks:
+                        key = (task_meta["task_id"], model, setup, run_idx)
+                        if key in completed:
+                            continue
                         row = evaluate_task_run(
                             task_meta=task_meta,
                             model=model,
@@ -226,6 +247,7 @@ def main() -> None:
     parser.add_argument("--tasks", nargs="+", default=None, help="Optional subset of task IDs.")
     parser.add_argument("--sandbox-mode", choices=["auto", "docker", "subprocess"], default="auto")
     parser.add_argument("--offline-smoke", action="store_true", help="Run deterministic smoke check without an LLM.")
+    parser.add_argument("--resume", action="store_true", help="Skip rows already recorded in --output and append remaining runs.")
     args = parser.parse_args()
 
     run_evaluation(
@@ -239,6 +261,7 @@ def main() -> None:
         only_tasks=args.tasks,
         sandbox_mode=args.sandbox_mode,
         offline_smoke=args.offline_smoke,
+        resume=args.resume,
     )
 
 

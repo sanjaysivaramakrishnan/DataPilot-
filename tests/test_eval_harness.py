@@ -50,3 +50,32 @@ def test_offline_smoke_eval_and_summarize(tmp_path: Path) -> None:
     assert "smoke-model [offline-smoke]" in summary
     assert "0.0%" in summary  # silent_err == 0.0%
     assert "100.0%   100.0%   100.0%" in summary
+
+
+def test_resume_skips_completed_rows(tmp_path: Path) -> None:
+    out_csv = tmp_path / "results.csv"
+    run_evaluation(
+        tasks_root=Path("tasks"),
+        results_csv=out_csv,
+        models=["smoke-model"],
+        setups=["bare"],
+        runs=1,
+        only_tasks=["task_01", "task_02"],
+        sandbox_mode="subprocess",
+        offline_smoke=True,
+    )
+    run_evaluation(
+        tasks_root=Path("tasks"),
+        results_csv=out_csv,
+        models=["smoke-model"],
+        setups=["bare"],
+        runs=1,
+        only_tasks=["task_01", "task_02", "task_03"],
+        sandbox_mode="subprocess",
+        offline_smoke=True,
+        resume=True,
+    )
+    import pandas as pd
+
+    df = pd.read_csv(out_csv)
+    assert list(df["task"]) == ["task_01", "task_02", "task_03"]
