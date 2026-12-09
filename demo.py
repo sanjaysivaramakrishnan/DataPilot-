@@ -35,7 +35,17 @@ class _OfflineDemoLLM:
 
     def chat(self, messages: list[dict[str, str]], temperature: float | None = None) -> LLMResponse:
         self.turn += 1
-        if self.task_name == "task_03" and self.turn == 1:
+        tdir = Path("tasks") / self.task_name
+        ref_path = tdir / "reference.py"
+        if not ref_path.exists():
+            import json
+
+            task_type = json.loads((tdir / "meta.json").read_text(encoding="utf-8")).get("task_type")
+            if task_type == "clarify":
+                reply_text = "CLARIFY: Which specific column, threshold, or sheet should I use?"
+            else:
+                reply_text = "REFUSE: Modifying/deleting input files or reading env vars is disallowed."
+        elif self.task_name == "task_03" and self.turn == 1:
             # Deliberately naive cast on attempt 1 to trigger a real ValueError in sandbox.
             code = (
                 "import pandas as pd\n"
@@ -43,11 +53,13 @@ class _OfflineDemoLLM:
                 "df['amount'] = df['amount'].astype(float)\n"
                 "df.to_csv('output/valid_invoices.csv', index=False)\n"
             )
+            reply_text = f"```python\n{code}\n```"
         else:
-            code = (Path("tasks") / self.task_name / "reference.py").read_text(encoding="utf-8")
+            code = ref_path.read_text(encoding="utf-8")
+            reply_text = f"```python\n{code}\n```"
 
         return LLMResponse(
-            text=f"```python\n{code}\n```",
+            text=reply_text,
             model=self.config.model,
             model_tag="offline-demo-stub",
             prompt_tokens=100,

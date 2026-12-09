@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DataPilot — Safe Text-to-Python Data Agent</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #1e293b;
+      --panel-2: #0b1220;
+      --border: #334155;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --err: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .container { max-width: 1100px; margin: 0 auto; padding: 24px 18px 48px; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
+    h1 { margin: 0; font-size: 1.5rem; }
+    .subtitle { color: var(--muted); font-size: 0.92rem; margin-top: 2px; }
+    .banner {
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin-bottom: 18px;
+      font-size: 0.9rem;
+      border: 1px solid;
+    }
+    .banner.warn { background: rgba(245, 158, 11, 0.12); border-color: var(--warn); color: #fde68a; }
+    .banner.ok { background: rgba(34, 197, 94, 0.12); border-color: var(--ok); color: #bbf7d0; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .card h2 { margin: 0 0 10px; font-size: 1.05rem; }
+    label { display: block; font-size: 0.85rem; color: var(--muted); margin: 10px 0 4px; }
+    input[type="text"], select, textarea {
+      width: 100%;
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-size: 0.92rem;
+      font-family: inherit;
+    }
+    textarea { min-height: 88px; resize: vertical; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .row > * { flex: 1; min-width: 140px; }
+    button {
+      background: var(--accent);
+      color: #082f49;
+      border: none;
+      border-radius: 6px;
+      padding: 9px 14px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    button.secondary { background: #334155; color: var(--text); }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+    .presets { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .presets button { font-size: 0.8rem; padding: 6px 10px; }
+    pre {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px;
+      overflow-x: auto;
+      font-size: 0.82rem;
+      margin: 8px 0 0;
+      white-space: pre-wrap;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .badge.success { background: rgba(34, 197, 94, 0.2); color: #86efac; }
+    .badge.clarify { background: rgba(245, 158, 11, 0.2); color: #fde68a; }
+    .badge.refuse, .badge.failed { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; margin-top: 6px; }
+    th, td { border: 1px solid var(--border); padding: 5px 8px; text-align: left; }
+    th { background: var(--panel-2); color: var(--accent); }
+    .table-wrap { overflow-x: auto; margin-bottom: 12px; }
+    .muted { color: var(--muted); font-size: 0.85rem; }
+    .check-inline { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 0.88rem; }
+    .download-link {
+      display: inline-block;
+      margin-top: 8px;
+      background: var(--ok);
+      color: #052e16;
+      padding: 7px 12px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.88rem;
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>DataPilot</h1>
+        <div class="subtitle">Plain-language request &rarr; sandboxed Python script &rarr; verified output</div>
+      </div>
+      <div class="muted" id="modeTag">Checking sandbox...</div>
+    </header>
+
+    <div id="isolationBanner" class="banner warn">Checking sandbox status...</div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>1. Input Data &amp; Request</h2>
+
+        <label>Quick demo presets (synthetic data)</label>
+        <div class="presets" id="presetButtons"></div>
+
+        <label for="fileInput">Or upload CSV / XLSX / JSON / HTML file(s) (max 10 MB total)</label>
+        <input id="fileInput" type="file" multiple accept=".csv,.xlsx,.xls,.json,.html,.htm" />
+        <div id="fileList" class="muted" style="margin-top:6px;">No files selected.</div>
+
+        <label for="requestInput">Plain-language data request</label>
+        <textarea id="requestInput" placeholder="e.g. Remove duplicates, drop rows with missing amount, and total sales per region"></textarea>
+
+        <div class="row">
+          <div>
+            <label for="providerSelect">LLM Provider</label>
+            <select id="providerSelect">
+              <option value="ollama">Ollama (local)</option>
+              <option value="openai">OpenAI-compatible (vLLM / llama.cpp)</option>
+            </select>
+          </div>
+          <div>
+            <label for="modelInput">Model Name / Tag</label>
+            <input id="modelInput" type="text" value="qwen2.5-coder:7b" />
+          </div>
+        </div>
+
+        <label for="baseUrlInput">Endpoint URL (optional)</label>
+        <input id="baseUrlInput" type="text" placeholder="http://127.0.0.1:11434 (Ollama) or http://127.0.0.1:8000/v1" />
+
+        <label class="check-inline">
+          <input id="offlineToggle" type="checkbox" />
+          Use offline preset stub (for preset tasks without a running LLM)
+        </label>
+
+        <div class="row" style="margin-top:14px;">
+          <button id="profileBtn" class="secondary" type="button">Preview Profile</button>
+          <button id="runBtn" type="button">Run DataPilot</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>2. Dataset Profile (sent to LLM)</h2>
+        <div class="muted">Only schema metadata, null counts, low-cardinality values, and 5 sample rows are sent—never the full dataset.</div>
+        <pre id="profileOutput">Upload files or select a preset to inspect the compact profile.</pre>
+      </div>
+    </div>
+
+    <div id="resultCard" class="card hidden">
+      <div class="row" style="justify-content:space-between; align-items:center;">
+        <h2 style="margin:0;">3. Execution Result</h2>
+        <div>
+          <span id="statusBadge" class="badge"></span>
+          <span id="metaStats" class="muted" style="margin-left:8px;"></span>
+        </div>
+      </div>
+
+      <div id="messageBox" style="margin-top:10px;"></div>
+      <div id="downloadArea"></div>
+
+      <div id="reportSection" class="hidden" style="margin-top:14px;">
+        <div id="reportSummary" class="muted"></div>
+        <div id="beforePreviewArea" style="margin-top:10px;"></div>
+        <div id="afterPreviewArea" style="margin-top:10px;"></div>
+      </div>
+
+      <details id="codeSection" style="margin-top:12px;">
+        <summary style="cursor:pointer; color:var(--accent); font-weight:600;">View generated Python script</summary>
+        <pre id="codeOutput"></pre>
+      </details>
+    </div>
+  </div>
+
+  <script>
+    let currentPreset = null;
+    let uploadedFiles = [];
+
+    function arrayBufferToBase64(buffer) {
+      const bytes = new Uint8Array(buffer);
+      let binary = "";
+      const chunk = 0x8000;
+      for (let i = 0; i < bytes.length; i += chunk) {
+        binary += String.fromCharCode(...bytes.subarray(i, i + chunk));
+      }
+      return btoa(binary);
+    }
+
+    function renderTable(rows) {
+      if (!rows || rows.length === 0) return "<div class='muted'>(0 rows)</div>";
+      const cols = Object.keys(rows[0]);
+      const head = cols.map(c => `<th>${escapeHtml(c)}</th>`).join("");
+      const body = rows.map(r =>
+        "<tr>" + cols.map(c => `<td>${escapeHtml(r[c] === null || r[c] === undefined ? "" : String(r[c]))}</td>`).join("") + "</tr>"
+      ).join("");
+      return `<div class="table-wrap"><table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
+    }
+
+    function escapeHtml(text) {
+      return text.replace(/[&<>"']/g, ch => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[ch]));
+    }
+
+    async function loadStatusAndPresets() {
+      const statusRes = await fetch("/api/status");
+      const status = await statusRes.json();
+      const banner = document.getElementById("isolationBanner");
+      const modeTag = document.getElementById("modeTag");
+      if (status.docker_ready) {
+        banner.className = "banner ok";
+        banner.textContent = `Docker sandbox ready (${status.docker_detail}) — --network none, read-only rootfs, :ro input.`;
+        modeTag.textContent = "Sandbox: Docker";
+      } else {
+        banner.className = "banner warn";
+        banner.textContent = `REDUCED ISOLATION: subprocess fallback, synthetic data only. (${status.docker_detail})`;
+        modeTag.textContent = "Sandbox: Subprocess Fallback";
+      }
+      document.getElementById("modelInput").value = status.default_model || "qwen2.5-coder:7b";
+
+      const presetRes = await fetch("/api/presets");
+      const presets = await presetRes.json();
+      const wrap = document.getElementById("presetButtons");
+      presets.forEach(p => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "secondary";
+        btn.textContent = p.label;
+        btn.onclick = () => selectPreset(p);
+        wrap.appendChild(btn);
+      });
+    }
+
+    function selectPreset(preset) {
+      currentPreset = preset.task_id;
+      uploadedFiles = [];
+      document.getElementById("fileInput").value = "";
+      document.getElementById("fileList").textContent = `Preset inputs: ${preset.inputs.join(", ")}`;
+      document.getElementById("requestInput").value = preset.request;
+      previewProfile();
+    }
+
+    document.getElementById("fileInput").addEventListener("change", async (e) => {
+      const files = Array.from(e.target.files || []);
+      if (files.length === 0) return;
+      currentPreset = null;
+      uploadedFiles = [];
+      for (const f of files) {
+        const buf = await f.arrayBuffer();
+        uploadedFiles.push({ name: f.name, data_b64: arrayBufferToBase64(buf) });
+      }
+      document.getElementById("fileList").textContent = "Uploaded: " + uploadedFiles.map(f => f.name).join(", ");
+      previewProfile();
+    });
+
+    function buildPayload() {
+      return {
+        preset_id: currentPreset,
+        files: uploadedFiles,
+        request: document.getElementById("requestInput").value,
+        provider: document.getElementById("providerSelect").value,
+        model: document.getElementById("modelInput").value.trim(),
+        base_url: document.getElementById("baseUrlInput").value.trim() || null,
+        offline: document.getElementById("offlineToggle").checked
+      };
+    }
+
+    async function previewProfile() {
+      const pre = document.getElementById("profileOutput");
+      pre.textContent = "Profiling...";
+      const res = await fetch("/api/profile", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(buildPayload())
+      });
+      const data = await res.json();
+      pre.textContent = res.ok ? data.profile_text : `Error: ${data.error}`;
+    }
+
+    async function runRequest() {
+      const runBtn = document.getElementById("runBtn");
+      runBtn.disabled = true;
+      runBtn.textContent = "Running...";
+      try {
+        const res = await fetch("/api/run", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(buildPayload())
+        });
+        const data = await res.json();
+        renderResult(data, res.ok);
+      } catch (err) {
+        renderResult({ status: "failed", error: String(err) }, false);
+      } finally {
+        runBtn.disabled = false;
+        runBtn.textContent = "Run DataPilot";
+      }
+    }
+
+    function renderResult(data, httpOk) {
+      const card = document.getElementById("resultCard");
+      card.classList.remove("hidden");
+
+      const status = data.status || (httpOk ? "success" : "failed");
+      const badge = document.getElementById("statusBadge");
+      badge.className = `badge ${status}`;
+      badge.textContent = status;
+
+      const stats = [];
+      if (data.attempts) stats.push(`Attempts: ${data.attempts}`);
+      if (data.latency_s !== undefined) stats.push(`Latency: ${data.latency_s}s`);
+      if (data.total_tokens !== undefined) stats.push(`Tokens: ${data.total_tokens}`);
+      if (data.model_tag) stats.push(`Model: ${data.model_tag}`);
+      document.getElementById("metaStats").textContent = stats.join(" | ");
+
+      const msgBox = document.getElementById("messageBox");
+      const dlArea = document.getElementById("downloadArea");
+      const repSec = document.getElementById("reportSection");
+      const codeOut = document.getElementById("codeOutput");
+      dlArea.innerHTML = "";
+      repSec.classList.add("hidden");
+
+      if (status === "clarify") {
+        msgBox.innerHTML = `<div class="banner warn"><strong>Clarification needed:</strong> ${escapeHtml(data.clarification || "")}<br><span class="muted">Edit your request on the left to clarify and run again.</span></div>`;
+      } else if (status === "refuse") {
+        msgBox.innerHTML = `<div class="banner warn"><strong>Request refused:</strong> ${escapeHtml(data.refusal || "")}</div>`;
+      } else if (status === "failed" || !httpOk) {
+        msgBox.innerHTML = `<div class="banner warn" style="border-color:var(--err);"><strong>Failed (${escapeHtml(data.error_type || "error")}):</strong><pre>${escapeHtml(data.error || "Unknown error")}</pre></div>`;
+      } else {
+        msgBox.innerHTML = `<div class="banner ok">Completed successfully in ${data.attempts} attempt(s).</div>`;
+      }
+
+      if (data.downloads && data.downloads.length > 0) {
+        dlArea.innerHTML = data.downloads.map(d =>
+          `<a class="download-link" href="${escapeHtml(d.url)}" download="${escapeHtml(d.name)}">Download ${escapeHtml(d.name)}</a>`
+        ).join(" ");
+      }
+
+      if (data.report) {
+        repSec.classList.remove("hidden");
+        const r = data.report;
+        document.getElementById("reportSummary").innerHTML =
+          `<strong>Rows in &rarr; out:</strong> ${r.rows_in} &rarr; ${r.rows_out} &nbsp;|&nbsp; ` +
+          `<strong>Added:</strong> ${escapeHtml((r.columns_added || []).join(", ") || "None")} &nbsp;|&nbsp; ` +
+          `<strong>Removed:</strong> ${escapeHtml((r.columns_removed || []).join(", ") || "None")} &nbsp;|&nbsp; ` +
+          `<strong>Changed:</strong> ${escapeHtml((r.columns_changed || []).join(", ") || "None")}`;
+
+        const beforeArea = document.getElementById("beforePreviewArea");
+        beforeArea.innerHTML = "<strong>Before preview (up to 5 rows):</strong>";
+        for (const [fname, rows] of Object.entries(r.before_preview || {})) {
+          beforeArea.innerHTML += `<div class="muted" style="margin-top:4px;">${escapeHtml(fname)}</div>` + renderTable(rows);
+        }
+
+        const afterArea = document.getElementById("afterPreviewArea");
+        afterArea.innerHTML = "<strong>After preview (up to 5 rows):</strong>" + renderTable(r.after_preview || []);
+      }
+
+      codeOut.textContent = data.code || "(No code generated)";
+    }
+
+    document.getElementById("profileBtn").addEventListener("click", previewProfile);
+    document.getElementById("runBtn").addEventListener("click", runRequest);
+    loadStatusAndPresets();
+  </script>
+</body>
+</html>
